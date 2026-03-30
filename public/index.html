@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOTS — Memory of the Soul</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="particles" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="hero" id="landing">
+      <p class="eyebrow">Map of the Soul</p>
+      <h1>Memory of the Soul</h1>
+      <p class="lede">
+        A letter in their voice—then a conversation that stays in character. <strong>Listen</strong> with one of five speaking styles, or use the <strong>mic</strong> (English or Chinese—works fine with everyday, imperfect speech). No sign-up.
+      </p>
+      <button type="button" class="btn primary" id="btnBegin">Begin</button>
+    </header>
+
+    <section id="survey" class="panel hidden" aria-live="polite">
+      <div class="steps">
+        <span class="step-dot active" data-step="1"></span>
+        <span class="step-dot" data-step="2"></span>
+        <span class="step-dot" data-step="3"></span>
+        <span class="step-dot" data-step="4"></span>
+        <span class="step-dot" data-step="5"></span>
+      </div>
+
+      <form id="formSurvey">
+        <div class="step" data-step="1">
+          <h2>Names &amp; nicknames</h2>
+          <label>Who they were to you (one line)</label>
+          <input name="whoTheyWere" type="text" required placeholder="e.g. My grandmother" />
+          <label>What they called you / nicknames</label>
+          <input name="nicknames" type="text" placeholder="e.g. kiddo, 小宝" />
+        </div>
+
+        <div class="step hidden" data-step="2">
+          <h2>Core principle</h2>
+          <label>Value that anchored them</label>
+          <select name="coreValue" required>
+            <option value="">Choose one</option>
+            <option>Radical Honesty</option>
+            <option>Unconditional Kindness</option>
+            <option>Unbound Freedom</option>
+            <option>Absolute Perfection</option>
+          </select>
+        </div>
+
+        <div class="step hidden" data-step="3">
+          <h2>Soul weather</h2>
+          <label>If their soul were weather, it would feel like…</label>
+          <select name="soulWeather" required>
+            <option value="">Choose one</option>
+            <option>Morning Sun</option>
+            <option>Midnight Rain</option>
+            <option>Wild Wind</option>
+            <option>Winter Fire</option>
+          </select>
+        </div>
+
+        <div class="step hidden" data-step="4">
+          <h2>Chat history (style)</h2>
+          <label>Paste real messages—how they actually wrote</label>
+          <textarea name="chatSample" rows="10" required placeholder="Paste a conversation snippet…"></textarea>
+        </div>
+
+        <div class="step hidden" data-step="5">
+          <h2>Unsaid words</h2>
+          <label>What you never got to say</label>
+          <textarea name="unsaidWords" rows="8" required placeholder="Thank you, I’m sorry, I wish…"></textarea>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn ghost" id="btnBack" disabled>Back</button>
+          <button type="button" class="btn primary" id="btnNext">Next</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="generating" class="panel hidden">
+      <h2>Connecting to their soul…</h2>
+      <p class="muted">This can take a little while. Please stay on this page.</p>
+      <div class="pulse" aria-hidden="true"></div>
+      <p class="status" id="genStatus"></p>
+    </section>
+
+    <section id="letter" class="panel hidden">
+      <h2>1 NEW MESSAGE</h2>
+      <div class="voice-bar" id="voiceBarLetter">
+        <div class="voice-bar-row">
+          <label class="voice-label" for="voicePresetLetter">Their voice</label>
+          <select id="voicePresetLetter" class="voice-select" aria-label="Speaking style"></select>
+          <button type="button" class="btn primary btn-compact" id="btnPlayLetter">Play aloud</button>
+          <button type="button" class="btn ghost btn-compact" id="btnStopLetter">Stop</button>
+        </div>
+        <p class="muted small voice-hint">Uses your browser’s voices (like a “Her”-style readout). Pick a style that fits them.</p>
+      </div>
+      <article class="letter" id="letterBody"></article>
+      <button type="button" class="btn primary" id="btnToChat">Continue the conversation</button>
+    </section>
+
+    <section id="chat" class="panel hidden">
+      <h2>Private chat</h2>
+      <p class="muted small">Short replies—like texting. Tap <strong>Listen</strong> on any line, or turn on auto-read for new replies.</p>
+      <div class="voice-bar voice-bar-chat">
+        <div class="voice-bar-row">
+          <label class="voice-label" for="voicePresetChat">Their voice</label>
+          <select id="voicePresetChat" class="voice-select" aria-label="Speaking style"></select>
+          <label class="inline-check">
+            <input type="checkbox" id="autoSpeak" />
+            Auto-read replies
+          </label>
+        </div>
+        <div class="voice-bar-row voice-bar-row-2">
+          <label class="voice-label" for="inputLang">Mic / recognition</label>
+          <select id="inputLang" class="voice-select" aria-label="Speech input language">
+            <option value="en-US">English (works with casual / mixed speech)</option>
+            <option value="zh-CN">中文普通话</option>
+          </select>
+          <button type="button" class="btn ghost btn-compact" id="btnMic" title="Speak instead of typing">Mic</button>
+          <span class="mic-status muted small" id="micStatus"></span>
+        </div>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <form id="formChat" class="chat-form">
+        <input type="text" id="chatInput" autocomplete="off" placeholder="Type or use the mic…" />
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </section>
+
+    <footer class="foot">
+      <p class="muted small">
+        MOTS is a meaning-making tool, not a replacement for grief counseling. AI responses are generated from your inputs.
+      </p>
+    </footer>
+  </main>
+  <script src="/voice.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

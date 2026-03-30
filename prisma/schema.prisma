@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  namesJson   String? @db.Text
+  coreValue   String?
+  soulWeather String?
+  chatSample  String? @db.Text
+  unsaidWords String? @db.Text
+
+  letterText   String? @db.Text
+  personaJson  Json?
+  systemPrompt String? @db.Text
+  openingLine  String? @db.Text
+
+  status       String  @default("draft")
+  errorMessage String? @db.Text
+
+  chatMessages Json?
+
+  @@index([createdAt])
+}
